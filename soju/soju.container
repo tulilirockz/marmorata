@@ -1,0 +1,20 @@
+[Unit]
+Description=IRC server bouncer
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target
+
+[Container]
+AutoUpdate=registry
+Image=ghcr.io/tulilirockz/cerasus/soju:latest
+PublishPort=6697:6697/tcp
+PublishPort=6697:6697/udp
+PublishPort=6667:6667/tcp
+PublishPort=6667:6667/udp
+WorkingDir=/srv
+Volume=%h/srv/soju-db:/srv:Z,U,rw
+Volume=%h/srv/soju-config/soju.config:/etc/soju/config:Z,U,ro

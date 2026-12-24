@@ -1,0 +1,17 @@
+import "../base.just"
+
+default: create-directories copy-config deploy
+
+create-directories:
+    mkdir -p "${HOME}/srv/soju-db" "${HOME}/srv/soju-config"
+
+copy-config:
+    cp -f ./soju.config "${HOME}/srv/soju-config"
+
+user-secrets: (gen-random-key "soju_admin_pass")
+    #!/usr/bin/env bash
+    just read-secret "soju_admin_pass" | podman exec -w /srv -it "$(podman ps -a --format '{{ .ID }},{{ .Names }}' | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
+
+secrets-interactive:
+    #!/usr/bin/env bash
+    podman exec -w /srv -it "$(podman ps -a --format '{{ .ID }},{{ .Names }}' | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
