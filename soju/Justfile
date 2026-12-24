@@ -8,10 +8,12 @@ create-directories:
 copy-config:
     cp -f ./soju.config "${HOME}/srv/soju-config"
 
-user-secrets: (gen-random-key "soju_admin_pass")
+user-secrets: (gen-random-key "soju_admin_pass" "20")
     #!/usr/bin/env bash
-    just read-secret "soju_admin_pass" | podman exec -w /srv -it "$(podman ps -a --format '{{ .ID }},{{ .Names }}' | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
+    TEMPLATE_BLAH="$(tr -d '\\' <<< "\{\{ .ID \}\},\{\{ .Names \}\}")"
+    just read-secret "soju_admin_pass" | podman exec -w /srv -it "$(podman ps -a --format "${TEMPLATE_BLAH}" | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
 
 secrets-interactive:
     #!/usr/bin/env bash
-    podman exec -w /srv -it "$(podman ps -a --format '{{ .ID }},{{ .Names }}' | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
+    TEMPLATE_BLAH="$(tr -d '\\' <<< "\{\{ .ID \}\},\{\{ .Names \}\}")"
+    podman exec -w /srv -it "$(podman ps -a --format "${TEMPLATE_BLAH}" | grep systemd-soju | cut -f1 -d,)" /app/bin/sojudb create-user tulilirockz -admin
