@@ -14,7 +14,7 @@ Environment=PGDATA=/var/lib/postgresql/data/pgdata
 Environment=PGPORT=5432
 Environment=POSTGRES_DB=miniflux2
 Environment=POSTGRES_USER=postgres
-Image=docker.io/library/postgres:alpine
+Image=docker.io/library/postgres:18-alpine
 Pod=miniflux.pod
 Secret=miniflux_pgdb_pass,type=env,target=POSTGRES_PASSWORD
 Volume=%h/srv/miniflux-db:/var/lib/postgresql/data/pgdata:Z
